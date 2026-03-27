@@ -1,26 +1,46 @@
 @import "tailwindcss";
 
+@theme {
+  --color-green-200: hsl(148, 38%, 91%);
+  --color-green-600: hsl(169, 82%, 27%);
+  --color-red: hsl(0, 66%, 54%);
+  --color-white: hsl(0, 0%, 100%);
+  --color-grey-500: hsl(186, 15%, 59%);
+  --color-grey-900: hsl(187, 24%, 22%);
+
+  --font-karla: var(--font-karla), sans-serif;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: var(--color-green-200);
+  --foreground: var(--color-grey-900);
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-karla);
+  min-height: 100vh;
+}
+
+@layer base {
+  input[type="text"],
+  input[type="email"],
+  textarea {
+    @apply w-full border border-grey-500 rounded-md p-3 outline-none transition-all duration-200;
+  }
+
+  input[type="text"]:focus,
+  input[type="email"]:focus,
+  textarea:focus {
+    @apply border-green-600;
+  }
+
+  label {
+    @apply text-grey-900 mb-2 inline-block;
+  }
+
+  .error-text {
+    @apply text-red text-sm mt-1;
+  }
 }
